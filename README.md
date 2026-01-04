@@ -65,16 +65,25 @@ For support, email shreyansh4545kumar@yahoo.com .
 ## Folder Structure
     Expense Tracker API
     ├── app
+    │   ├── api
+    │   │   └── routes
+    │   │       └── routes.py
+    │   ├── config
+    │   │   └── config.py
+    │   ├── schemas
+    │   │   ├── expense_model_validator.py
+    │   │   └── expense_model.py
+    │   ├── services
+    │   │   └── services.py 
+    │   ├── utils
+    │   │   ├── constants.py  
+    │   │   └── validators.py   
     │   ├── database.py
     │   └── main.py           
     ├── data
-    │   └── database.json   
-    ├── schema
-    │   ├── expense_model_validator.py
-    │   └── expense_model.py 
-    ├── utils
-    │   ├── constants.py  
-    │   └── validators.py
+    │   └── database.json  
+    ├── .env
+    ├── .gitignore
     ├── Dockerfile
     ├── LICENSE
     ├── README.md

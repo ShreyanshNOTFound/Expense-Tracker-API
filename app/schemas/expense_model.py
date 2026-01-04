@@ -2,7 +2,7 @@
 from pydantic import BaseModel, Field, field_validator
 from typing import Annotated, Literal, Optional
 import re
-from utils.validators import date_validator
+from app.utils.validators import date_validator
 
 
 # building the Exponse model class
