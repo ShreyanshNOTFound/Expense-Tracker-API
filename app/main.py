@@ -1,12 +1,41 @@
-# importing the modules and files
+# importing modules and files
 from fastapi import FastAPI
-from app.api.routes.routes import router
-from app.utils.constants import API_VERSION, API_DESCRPTION
+from fastapi.middleware.cors import CORSMiddleware
+from app.api.routes import expense
+from app.api.routes import auth
+from app.api.routes import user
+from app.config.config import settings
+from app.config.config import settings
 
 # initializing the fastapi obj
 app = FastAPI(
     title="Expense Tracker API",
-    version=API_VERSION,
-    description=API_DESCRPTION,
+    version=settings.api_version,
+    description=settings.api_description,
 )
-app.include_router(router)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+    allow_credentials=True,
+)
+
+# including all the routers
+app.include_router(expense.router)
+app.include_router(auth.router)
+app.include_router(user.router)
+
+
+# home endpoint
+@app.get("/")
+def home():
+    return {
+        "message": "Expense Tracker API",
+        "version": settings.api_version,
+        "description": settings.api_description,
+        "docs": "/docs",
+        "redoc": "/redoc",
+        "status": "running",
+    }

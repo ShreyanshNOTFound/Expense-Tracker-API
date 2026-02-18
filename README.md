@@ -1,43 +1,54 @@
+# 🌐 Expense Tracker API
 
-# Expense Tracker API
+This project reflects how real-world APIs are built and consumed. 
+It is dedicated to backend developers and data scientists who want to present their backend services. 
+The repository serves as a reference for building a strong foundation in modern backend development and deployment.
 
-The Expense Tracker API is a backend application built with FastAPI that allows users to securely record and manage their daily expenses. It provides well-structured REST endpoints for creating, updating, deleting, and retrieving expense records, with support for user-specific data handling and validation.
+## ✨ Features
+- **🗄️ PostgreSQL Database Integration**: Designed a dedicated database with multiple tables to store users and their expenses. This structure ensures that each user can easily access and traverse their expenses efficiently.
 
-The project is designed to follow clean backend practices, including proper request validation, clear API documentation, and a scalable structure. It serves as a solid foundation for learning backend development and can be easily extended with authentication, databases, and deployment support.
+- **🔑 JWT Authentication**: Implemented secure `JWT-based authentication`, ensuring safe user access control and aligning with industry-standard security practices.
 
+- **🔄 Alembic Setup**: Integrated `Alembic` for version-controlled schema migrations to manage database changes and handle schema updates safely.
 
-
-## Features
-
-- CRUD operations for expenses
-- Interactive API documentation
-- JSON-based data storage
-- Docker support for easy development
-
+- **🐳 Dockerized Environment**: Containerized the application using `Docker` to ensure consistent development, testing, and deployment across different systems.
 
 
-## Authors
+## 💻 Tech Stack
+Python, FastAPI, Pydantic, PostgreSQL, SQLAlchemy and Docker
 
-- [ShreyanshNOTFound](https://github.com/ShreyanshNOTFound)
-
-
-## 🚀 About Me
-Hi, I’m Shreyansh Kumar, a Python developer with a keen interest in exploring the data science domain. I enjoy building logical and efficient solutions, learning new technologies, and working on projects that involve data analysis and backend development.
-
-
-## Run Locally
+## 🖥️ Run Locally
 
 Clone the project
 
 ```bash
   git clone  https://github.com/ShreyanshNOTFound/Expense-Tracker-API
 ```
+Install and activate virtual environment
 
+```bash
+  python -m venv .venv
+  .venv\Scripts\activate.bat
+```
 
 Install dependencies
 
 ```bash
   pip install -r requirements.txt
+```
+Setup .env file
+
+```bash
+  DATABASE_HOSTNAME = localhost
+  DATABASE_PORT = 5432
+  DATABASE_PASSWORD = your_password
+  DATABASE_NAME = your_database_name
+  DATABASE_USERNAME = your_username (e.g., postgres)
+  SECRET_KEY = 01d25e094faa6ca2986c818190b7a9563b93f7099f6f0f0caa6cf63b88e8d3e6
+  ALGORITHM = HS256
+  ACCESS_TOKEN_EXPIRY_MINUTES = 30
+  API_DESCRIPTION = Expense-Tracker-API is a product-based backend application built with FastAPI that enables users to securely record and manage their daily expenses using a PostgreSQL database.
+  API_VERSION = 1.0.0
 ```
 
 Start the server
@@ -45,77 +56,83 @@ Start the server
 ```bash
   uvicorn app.main:app --reload
 ```
-To build and run using Docker, write the following code in the Docker CLI
+
+## 🐳 Run using Docker
+Write the following code in the Docker CLI
 
 ```bash
   docker pull docker5shreyanshkumar/expense-tracker-api:latest
   docker run -p 8000:8000 docker5shreyanshkumar/expense-tracker-api
 ```
 
-
-## Tech Stack
-Python, FastAPI, Pydantic, Uvicorn
-
-
-
-
-## Support
-
-For support, email shreyansh4545kumar@yahoo.com .
-## Folder Structure
-    Expense Tracker API
-    ├── app
-    │   ├── api
-    │   │   └── routes
-    │   │       └── routes.py
-    │   ├── config
-    │   │   └── config.py
-    │   ├── schemas
-    │   │   ├── expense_model_validator.py
-    │   │   └── expense_model.py
-    │   ├── services
-    │   │   └── services.py 
-    │   ├── utils
-    │   │   ├── constants.py  
-    │   │   └── validators.py   
-    │   ├── database.py
-    │   └── main.py           
-    ├── data
-    │   └── database.json  
-    ├── .env
-    ├── .gitignore
-    ├── Dockerfile
-    ├── LICENSE
-    ├── README.md
-    └── requirements.txt
-    
-
-
-## Endpoints Available
-    Expense Tracker API
-    ├── /docs
-    ├── /
-    ├── /about
-    ├── /add_expense
-    ├── /update_expense
-    ├── /delete_expense
-    ├── /get_expenses
-    ├── /get_expense
-    ├── /get_expenses_by_category
-    ├── /get_expenses_by_date
-    └── /health
+Then open
+```bash
+  http://localhost:8000
+```
 
 You should check out the documentation before using the API.
-## Documentation
+## 📘 Documentation
 
-To see the documentation run the program locally and use **/docs** endpoint.
+To see the documentation run the application and use **/docs** or **/redoc** endpoint.
 
 ```bash
   http://URL:8000/docs
 ```
+```bash
+  http://URL:8000/redoc
+```
 
+## 📂 Folder Structure
+    Expense Tracker API
+    ├── alembic    
+    ├── app
+    │   ├── api
+    │   │   └── routes
+    │   │       ├── auth.py 
+    │   │       ├── expense.py 
+    │   │       └── user.py
+    |   |
+    │   ├── config
+    │   │   └── config.py 
+    │   │
+    │   ├── models
+    │   │   ├── models.py 
+    │   │   └── enums.py 
+    │   │
+    │   ├── schemas 
+    │   │   ├── request.py 
+    │   │   └── response.py
+    │   │
+    │   ├── services
+    │   │ 
+    │   ├── utils 
+    │   │   ├── constants.py
+    │   │   └── functions.py
+    │   │
+    │   ├── db.py 
+    │   ├── main.py 
+    │   └── oauth2.py 
+    │ 
+    ├── .gitignore 
+    ├── alembic.ini  
+    ├── docker-compose.yml 
+    ├── Dockerfile
+    ├── LICENSE
+    ├── README.md
+    └── requirements.txt
+  
+## 📌 Upcoming Updates
+- **📚 Learning Resources**: Adding repository links to my personal notes for learning `FastAPI` and `PostgreSQL`.
 
-## Improvements Needed
-- Authentication & Authorization
-- Replace JSON with a Real Database
-- Frontend or Client Integration (Optional)
+- **📊 Business Logic Separation**: Moving core business logic into a dedicated `services.py` file to keep routes clean and improve project structure.
+ 
+## 👩‍💻 Authors
+- [ShreyanshNOTFound](https://github.com/ShreyanshNOTFound)
+
+## 🚀 About Me
+Hi, everyone. I'm Shreyansh Kumar, an aspiring Data Scientist with expertise in Backend Development, API Development, and Databases. I build projects that are product-based and data-driven with the best industry standards and a production-ready environment.
+
+## 📫 Support
+If you encounter any issues or have feature requests, please open an issue on GitHub.
+For other inquiries, email me at shreyansh4545kumar@yahoo.com or connect on [LinkedIn](https://www.linkedin.com/in/notshreyanshkumar).
+
